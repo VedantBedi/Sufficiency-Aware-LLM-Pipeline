@@ -6,3 +6,8 @@
 .env
 __pycache__/
 *.py[cod]
+.dashboard_cache.json
+.DS_Store
+**/.DS_Store
+.venv/
+

@@ -13,6 +13,8 @@ The project converts QASPER's structured papers into one JSON file per paper and
 ├── classifier.py                   # Gemini context-sufficiency classifier
 ├── generator.py                    # Gemini grounded answer generation
 ├── gemini_api.py                   # Shared Gemini API configuration
+├── dashboard.py                    # Local interactive web UI
+├── test_dashboard.py               # Unit tests for the dashboard
 ├── requirements.txt                # Python dependencies
 └── scripts/
     └── qasper.py                   # QASPER download, parsing, and embedding
@@ -81,6 +83,21 @@ The default dense weight is `alpha = 0.7`. You can still search across a complet
 
 ```bash
 python retriever.py --split test --query "What is the seed lexicon?" --k 5
+```
+
+## Interactive dashboard
+
+You can also test queries through a browser UI that streams pipeline progress, stages, and evidence in real time. It uses only Python standard library modules with no additional dependencies:
+
+```bash
+python dashboard.py
+# Open http://127.0.0.1:8000
+```
+
+To run the offline dashboard test suite:
+
+```bash
+python -m unittest test_dashboard -v
 ```
 
 ## Current verification

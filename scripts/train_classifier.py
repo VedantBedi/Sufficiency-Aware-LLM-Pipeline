@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LoRA fine-tune Qwen2.5-0.5B-Instruct on generated sufficiency examples."""
+"""LoRA fine-tune Qwen2.5-3B-Instruct on generated sufficiency examples."""
 
 from __future__ import annotations
 

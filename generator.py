@@ -1,10 +1,10 @@
-"""Gemini answer generation grounded in retrieved paper paragraphs."""
+"""Local Qwen answer generation grounded in retrieved paper paragraphs."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from gemini_api import DEFAULT_GEMINI_MODEL, create_client
+from qwen_local import DEFAULT_QWEN_MODEL, LocalQwen
 
 ABSTENTION = "Not enough context to answer the question."
 
@@ -25,16 +25,16 @@ def build_prompt(
     )
 
 
-class GeminiAnswerGenerator:
-    """Generate an evidence-grounded answer with one Gemini API call."""
+class QwenAnswerGenerator:
+    """Generate an evidence-grounded answer with local Qwen inference."""
 
     def __init__(
         self,
-        model_name: str = DEFAULT_GEMINI_MODEL,
+        model_name: str = DEFAULT_QWEN_MODEL,
         client: Any | None = None,
     ) -> None:
         self.model_name = model_name
-        self.client = client if client is not None else create_client()
+        self.client = client if client is not None else LocalQwen(model_name)
 
     def generate(
         self,
@@ -42,14 +42,6 @@ class GeminiAnswerGenerator:
         contexts: list[dict[str, Any]],
         target_paper_id: str | None = None,
     ) -> str:
-        from google.genai import types
-
-        response = self.client.models.generate_content(
-            model=self.model_name,
-            contents=build_prompt(question, contexts, target_paper_id),
-            config=types.GenerateContentConfig(temperature=0.2, max_output_tokens=8192),
+        return self.client.generate(
+            build_prompt(question, contexts, target_paper_id), max_new_tokens=512,
         )
-        answer = (response.text or "").strip()
-        if not answer:
-            raise RuntimeError("Gemini returned an empty answer")
-        return answer

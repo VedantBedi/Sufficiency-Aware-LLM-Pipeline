@@ -1,4 +1,4 @@
-"""Run cross-paper retrieval, Gemini sufficiency checks, and grounded answering."""
+"""Run cross-paper retrieval, Qwen sufficiency checks, and grounded answering."""
 
 from __future__ import annotations
 
@@ -7,19 +7,17 @@ import time
 from typing import Any
 
 from classifier import SufficiencyClassifier
-from generator import ABSTENTION, GeminiAnswerGenerator
-from gemini_api import DEFAULT_GEMINI_MODEL
+from generator import ABSTENTION, QwenAnswerGenerator
+from qwen_local import DEFAULT_QWEN_MODEL, LocalQwen
 from retriever import DATA_PATH, SPLITS, HybridRetriever, print_results
 
 
-def expand_query_with_gemini(
+def expand_query_with_qwen(
     client: Any,
     model_name: str,
     question: str,
     contexts: list[dict[str, Any]],
 ) -> str:
-    from google.genai import types
-
     evidence = "\n\n".join(
         str(item.get("content", ""))[:1200] for item in contexts
     )
@@ -32,14 +30,9 @@ def expand_query_with_gemini(
         f"Original question:\n{question.strip()}\n\n"
         f"Previously retrieved evidence:\n{evidence or '(none)'}"
     )
-    response = client.models.generate_content(
-        model=model_name,
-        contents=prompt,
-        config=types.GenerateContentConfig(temperature=0, max_output_tokens=128),
-    )
-    expanded_query = (response.text or "").strip()
+    expanded_query = client.generate(prompt, max_new_tokens=128).strip()
     if not expanded_query:
-        raise RuntimeError("Gemini returned an empty expanded retrieval query")
+        raise RuntimeError("Qwen returned an empty expanded retrieval query")
     return expanded_query
 
 
@@ -53,7 +46,8 @@ def parse_args():
     parser.add_argument("--max-rounds", type=int, default=3)
     parser.add_argument("--alpha", type=float, default=0.7)
     parser.add_argument("--device", choices=("cpu", "cuda", "mps"), default=None)
-    parser.add_argument("--gemini-model", default=DEFAULT_GEMINI_MODEL)
+    parser.add_argument("--qwen-model", default=DEFAULT_QWEN_MODEL)
+    parser.add_argument("--offline", action="store_true", help="Use only cached Qwen weights")
     return parser.parse_args()
 
 
@@ -62,7 +56,8 @@ def main() -> None:
     if args.initial_k < 1 or args.round_k < 1 or not 1 <= args.max_rounds <= 3:
         raise ValueError("initial-k and round-k must be positive; max-rounds must be 1-3")
 
-    classifier = SufficiencyClassifier(args.gemini_model)
+    client = LocalQwen(args.qwen_model, device=args.device, offline=args.offline)
+    classifier = SufficiencyClassifier(args.qwen_model, client=client)
     retriever = HybridRetriever(DATA_PATH, split=args.split, device=args.device)
     contexts = []
 
@@ -73,13 +68,13 @@ def main() -> None:
         )
         search_query = args.query
         if round_number == 3 and contexts:
-            search_query = expand_query_with_gemini(
+            search_query = expand_query_with_qwen(
                 classifier.client,
-                args.gemini_model,
+                args.qwen_model,
                 args.query,
                 contexts,
             )
-            print(f"Gemini-expanded retrieval query: {search_query}")
+            print(f"Qwen-expanded retrieval query: {search_query}")
 
         contexts = retriever.retrieve(search_query, k=k, alpha=args.alpha)
         cross_paper_count = len({item["paper_id"] for item in contexts})
@@ -88,26 +83,26 @@ def main() -> None:
             f"across {cross_paper_count} papers (k={k})"
         )
         print_results(contexts)
-        print("Checking context sufficiency with Gemini...", flush=True)
+        print("Checking context sufficiency with Qwen...", flush=True)
         classification_started = time.perf_counter()
         classification = classifier.predict(
             args.query, contexts, target_paper_id=args.paper_id
         )
         print(
-            f"Gemini classification completed in "
+            f"Qwen classification completed in "
             f"{time.perf_counter() - classification_started:.1f}s"
         )
         state = classification["label"]
         print(f"Classifier state: {state}")
 
         if state == "SUFFICIENT":
-            generator = GeminiAnswerGenerator(
-                args.gemini_model, client=classifier.client
+            generator = QwenAnswerGenerator(
+                args.qwen_model, client=classifier.client
             )
-            print("Generating an evidence-grounded answer with Gemini...", flush=True)
+            print("Generating an evidence-grounded answer with Qwen...", flush=True)
             answer_started = time.perf_counter()
             answer = generator.generate(args.query, contexts, args.paper_id)
-            print(f"Gemini answer completed in {time.perf_counter() - answer_started:.1f}s")
+            print(f"Qwen answer completed in {time.perf_counter() - answer_started:.1f}s")
             print("\nAnswer:")
             print(answer)
             return

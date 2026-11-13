@@ -7,6 +7,8 @@
 __pycache__/
 *.py[cod]
 .dashboard_cache.json
+.eval_results.json
+.metrics_cache.json
 .DS_Store
 **/.DS_Store
 .venv/

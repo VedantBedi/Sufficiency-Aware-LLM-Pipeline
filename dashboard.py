@@ -282,8 +282,8 @@ input[type=checkbox]{flex:none;min-width:0;width:auto;padding:0;margin:0}
 
   <details><summary>How this works</summary>
     <p class="how">1. <b>Retrieve:</b> your question is matched against every paragraph of the test papers with dense embeddings and BM25, and the five best paragraphs are kept.
-    2. <b>Check sufficiency:</b> Gemini reads only those paragraphs and decides whether they contain enough to answer.
-    3. <b>Answer or abstain:</b> if the evidence is sufficient, Gemini writes an answer grounded in it. If not, the pipeline declines instead of guessing.
+    2. <b>Check sufficiency:</b> Local Qwen LLM reads only those paragraphs and decides whether they contain enough to answer.
+    3. <b>Answer or abstain:</b> if the evidence is sufficient, Local Qwen LLM writes an answer grounded in it. If not, the pipeline declines instead of guessing.
     Click an evidence card to read the full paragraph.</p></details>
   <details><summary>Raw pipeline log</summary><pre id="raw"></pre></details>
 </div>
@@ -329,10 +329,10 @@ function parse(text){
     else if(/^\[replayed from saved run/.test(line)){S.cached=line;}
     else if(m=line.match(/^\[process exited with code (\d+) after ([\d.]+)s\]/)){S.exit=+m[1];S.total=m[2];mode='';}
     else if(/^Checking context sufficiency/.test(line)){S.stage=2;mode='';}
-    else if(m=line.match(/^Gemini classification completed in ([\d.]+)s/)){S.tCheck=m[1];}
+    else if(m=line.match(/^(?:Gemini|Qwen) classification completed in ([\d.]+)s/)){S.tCheck=m[1];}
     else if(m=line.match(/^Classifier state:\s*(.+?)\s*$/)){S.verdict=m[1];mode='';}
     else if(/^Generating an evidence-grounded answer/.test(line)){S.stage=3;mode='';}
-    else if(m=line.match(/^Gemini answer completed in ([\d.]+)s/)){S.tAns=m[1];}
+    else if(m=line.match(/^(?:Gemini|Qwen) answer completed in ([\d.]+)s/)){S.tAns=m[1];}
     else if(/^Answer:/.test(line)){S.answer=line.replace(/^Answer:\s*/,'');mode='ans';}
     else if(mode==='item'&&/^\s+\S/.test(line)){item.text+=(item.text?' ':'')+line.trim();}
     else if(mode==='ans'){S.answer+='\n'+line;}
@@ -342,9 +342,8 @@ function parse(text){
 }
 
 function failHint(r){
-  if(/503|UNAVAILABLE|high demand/i.test(r))return 'Gemini is overloaded right now (503). This is on Google\u2019s side, not a bug in the pipeline. Try again in a minute, or set a lighter GEMINI_MODEL in .env.';
-  if(/429|RESOURCE_EXHAUSTED|quota/i.test(r))return 'Gemini rate limit or quota reached (429). Wait a minute, or check your quota in Google AI Studio.';
-  if(/API key|API_KEY|PERMISSION_DENIED|UNAUTHENTICATED/i.test(r))return 'Gemini rejected the API key. Check GEMINI_API_KEY in .env.';
+  if(/OutOfMemoryError|MPS backend out of memory|CUDA out of memory/i.test(r))return 'Local GPU/MPS ran out of memory. Try a lighter Qwen model (e.g. Qwen/Qwen2.5-3B-Instruct) in .env.';
+  if(/ConnectionRefused|Failed to connect|ollama/i.test(r))return 'Could not connect to local model backend. Check that Ollama or HuggingFace is available.';
   return 'The pipeline failed. Open the raw log below for the error.';
 }
 function render(S,running){

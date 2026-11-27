@@ -1,0 +1,248 @@
+{
+  "SimpleRAG": {
+    "answerability_precision": 0.9456,
+    "answerability_recall": 1.0,
+    "answerability_f1": 0.972,
+    "abstention_recall": 0.0,
+    "false_abstention_rate": 0.0,
+    "coverage": 1.0,
+    "token_f1": 0.0989,
+    "selective_token_f1": 0.0989,
+    "exact_match": 0.0,
+    "selective_exact_match": 0.0,
+    "evidence_recall": 0.5104,
+    "single_para_evidence_recall": 0.5741,
+    "multi_para_evidence_recall": 0.4234,
+    "recall_at_k": {
+      "1": 0.2203,
+      "3": 0.3683,
+      "5": 0.477
+    },
+    "type_f1": {
+      "extractive": 0.1132,
+      "abstractive": 0.1252,
+      "boolean": 0.0073,
+      "unanswerable": 0.0
+    },
+    "sufficiency_per_class": {
+      "SUFFICIENT": {
+        "precision": 0.4094,
+        "recall": 1.0,
+        "f1": 0.5809,
+        "support": 594
+      },
+      "DISTRIBUTED": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 778
+      },
+      "INSUFFICIENT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 79
+      }
+    },
+    "sufficiency_macro_f1": 0.1936,
+    "sufficiency_balanced_accuracy": 0.3333,
+    "overconfidence_error_insuff": 1.0,
+    "overconfidence_error_dist": 1.0,
+    "confusion_2x2": [
+      [
+        0,
+        79
+      ],
+      [
+        0,
+        1372
+      ]
+    ],
+    "confusion_3x3": [
+      [
+        594,
+        0,
+        0
+      ],
+      [
+        778,
+        0,
+        0
+      ],
+      [
+        79,
+        0,
+        0
+      ]
+    ],
+    "mean_latency_s": 0.032,
+    "mean_rounds": 1.0,
+    "n": 1451,
+    "n_answerable": 1372,
+    "n_unanswerable": 79
+  },
+  "SelfRAG": {
+    "answerability_precision": 0.9686,
+    "answerability_recall": 0.1348,
+    "answerability_f1": 0.2367,
+    "abstention_recall": 0.9241,
+    "false_abstention_rate": 0.8652,
+    "coverage": 0.1316,
+    "token_f1": 0.0199,
+    "selective_token_f1": 0.1473,
+    "exact_match": 0.0,
+    "selective_exact_match": 0.0,
+    "evidence_recall": 0.6256,
+    "single_para_evidence_recall": 0.6852,
+    "multi_para_evidence_recall": 0.5441,
+    "recall_at_k": {
+      "1": 0.2799,
+      "3": 0.4611,
+      "5": 0.5656
+    },
+    "type_f1": {
+      "extractive": 0.0234,
+      "abstractive": 0.0238,
+      "boolean": 0.0012,
+      "unanswerable": 0.0
+    },
+    "sufficiency_per_class": {
+      "SUFFICIENT": {
+        "precision": 0.4974,
+        "recall": 0.1273,
+        "f1": 0.2028,
+        "support": 746
+      },
+      "DISTRIBUTED": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 626
+      },
+      "INSUFFICIENT": {
+        "precision": 0.0579,
+        "recall": 0.9241,
+        "f1": 0.109,
+        "support": 79
+      }
+    },
+    "sufficiency_macro_f1": 0.1039,
+    "sufficiency_balanced_accuracy": 0.3505,
+    "overconfidence_error_insuff": 0.0759,
+    "overconfidence_error_dist": 0.1438,
+    "confusion_2x2": [
+      [
+        73,
+        6
+      ],
+      [
+        1187,
+        185
+      ]
+    ],
+    "confusion_3x3": [
+      [
+        95,
+        0,
+        651
+      ],
+      [
+        90,
+        0,
+        536
+      ],
+      [
+        6,
+        0,
+        73
+      ]
+    ],
+    "mean_latency_s": 0.0638,
+    "mean_rounds": 2.0,
+    "n": 1451,
+    "n_answerable": 1372,
+    "n_unanswerable": 79
+  },
+  "SufCtxRAG": {
+    "answerability_precision": 0.9456,
+    "answerability_recall": 1.0,
+    "answerability_f1": 0.972,
+    "abstention_recall": 0.0,
+    "false_abstention_rate": 0.0,
+    "coverage": 1.0,
+    "token_f1": 0.1175,
+    "selective_token_f1": 0.1175,
+    "exact_match": 0.0,
+    "selective_exact_match": 0.0,
+    "evidence_recall": 0.6256,
+    "single_para_evidence_recall": 0.6852,
+    "multi_para_evidence_recall": 0.5441,
+    "recall_at_k": {
+      "1": 0.2799,
+      "3": 0.4611,
+      "5": 0.5656
+    },
+    "type_f1": {
+      "extractive": 0.1339,
+      "abstractive": 0.1509,
+      "boolean": 0.0071,
+      "unanswerable": 0.0
+    },
+    "sufficiency_per_class": {
+      "SUFFICIENT": {
+        "precision": 0.5141,
+        "recall": 1.0,
+        "f1": 0.6791,
+        "support": 746
+      },
+      "DISTRIBUTED": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 626
+      },
+      "INSUFFICIENT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 79
+      }
+    },
+    "sufficiency_macro_f1": 0.2264,
+    "sufficiency_balanced_accuracy": 0.3333,
+    "overconfidence_error_insuff": 1.0,
+    "overconfidence_error_dist": 1.0,
+    "confusion_2x2": [
+      [
+        0,
+        79
+      ],
+      [
+        0,
+        1372
+      ]
+    ],
+    "confusion_3x3": [
+      [
+        746,
+        0,
+        0
+      ],
+      [
+        626,
+        0,
+        0
+      ],
+      [
+        79,
+        0,
+        0
+      ]
+    ],
+    "mean_latency_s": 0.0317,
+    "mean_rounds": 1.0,
+    "n": 1451,
+    "n_answerable": 1372,
+    "n_unanswerable": 79
+  }
+}

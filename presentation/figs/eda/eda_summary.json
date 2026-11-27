@@ -1,0 +1,170 @@
+{
+  "train": {
+    "split": "train",
+    "num_papers": 888,
+    "num_paragraphs": 47770,
+    "num_questions": 2593,
+    "paras_per_paper_mean": 53.8,
+    "paras_per_paper_median": 46.0,
+    "words_per_para_mean": 71.67,
+    "words_per_para_median": 60.0,
+    "answer_types": {
+      "abstractive": 610,
+      "extractive": 1315,
+      "boolean": 397,
+      "unanswerable": 271
+    },
+    "unanimous_answerable": 2315,
+    "unanimous_unanswerable": 271,
+    "mixed_answerability": 7,
+    "evidence_0_para": 224,
+    "evidence_1_para": 1413,
+    "evidence_multi_para": 685,
+    "top_sections": [
+      [
+        "Introduction",
+        4439
+      ],
+      [
+        "Experiments",
+        1997
+      ],
+      [
+        "Related Work",
+        1412
+      ],
+      [
+        "Results",
+        1004
+      ],
+      [
+        "Abstract",
+        897
+      ],
+      [
+        "Conclusion",
+        737
+      ],
+      [
+        "Methodology",
+        591
+      ],
+      [
+        "Generative Model",
+        509
+      ]
+    ]
+  },
+  "validation": {
+    "split": "validation",
+    "num_papers": 281,
+    "num_paragraphs": 13547,
+    "num_questions": 1005,
+    "paras_per_paper_mean": 48.21,
+    "paras_per_paper_median": 44.0,
+    "words_per_para_mean": 74.43,
+    "words_per_para_median": 64.0,
+    "answer_types": {
+      "extractive": 543,
+      "abstractive": 274,
+      "boolean": 128,
+      "unanswerable": 60
+    },
+    "unanimous_answerable": 870,
+    "unanimous_unanswerable": 60,
+    "mixed_answerability": 75,
+    "evidence_0_para": 57,
+    "evidence_1_para": 486,
+    "evidence_multi_para": 402,
+    "top_sections": [
+      [
+        "Introduction",
+        1495
+      ],
+      [
+        "Experiments",
+        480
+      ],
+      [
+        "Related Work",
+        426
+      ],
+      [
+        "Results",
+        307
+      ],
+      [
+        "Abstract",
+        281
+      ],
+      [
+        "Methodology",
+        242
+      ],
+      [
+        "Conclusion",
+        241
+      ],
+      [
+        "Evaluation",
+        132
+      ]
+    ]
+  },
+  "test": {
+    "split": "test",
+    "num_papers": 416,
+    "num_paragraphs": 20233,
+    "num_questions": 1451,
+    "paras_per_paper_mean": 48.64,
+    "paras_per_paper_median": 44.0,
+    "words_per_para_mean": 71.88,
+    "words_per_para_median": 62.0,
+    "answer_types": {
+      "extractive": 774,
+      "abstractive": 371,
+      "boolean": 227,
+      "unanswerable": 79
+    },
+    "unanimous_answerable": 1208,
+    "unanimous_unanswerable": 79,
+    "mixed_answerability": 164,
+    "evidence_0_para": 63,
+    "evidence_1_para": 551,
+    "evidence_multi_para": 758,
+    "top_sections": [
+      [
+        "Introduction",
+        2197
+      ],
+      [
+        "Experiments",
+        1191
+      ],
+      [
+        "Related Work",
+        791
+      ],
+      [
+        "Abstract",
+        418
+      ],
+      [
+        "Results",
+        390
+      ],
+      [
+        "Conclusion",
+        329
+      ],
+      [
+        "Methods",
+        219
+      ],
+      [
+        "Experimental Setup",
+        204
+      ]
+    ]
+  }
+}

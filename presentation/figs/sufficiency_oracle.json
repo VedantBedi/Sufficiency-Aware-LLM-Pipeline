@@ -1,0 +1,74 @@
+{
+ "n": 1451,
+ "outcome": {
+  "abstain_ns": 460,
+  "suff_r1": 746,
+  "abstain_inc": 103,
+  "suff_r2": 47,
+  "no_text_evidence": 63,
+  "suff_r3": 32
+ },
+ "first": {
+  "NOT SUFFICIENT": 460,
+  "SUFFICIENT": 746,
+  "INCOMPLETE": 182
+ },
+ "strata": {
+  "single": 466,
+  "multi": 698,
+  "mixed": 164,
+  "unanswerable": 79,
+  "figure": 44
+ },
+ "by_stratum": {
+  "single": {
+   "abstain_ns": 144,
+   "suff_r1": 322
+  },
+  "multi": {
+   "suff_r1": 350,
+   "abstain_inc": 98,
+   "abstain_ns": 178,
+   "suff_r2": 45,
+   "suff_r3": 27
+  },
+  "mixed": {
+   "abstain_ns": 59,
+   "no_text_evidence": 19,
+   "suff_r1": 74,
+   "suff_r3": 5,
+   "abstain_inc": 5,
+   "suff_r2": 2
+  },
+  "unanswerable": {
+   "abstain_ns": 79
+  },
+  "figure": {
+   "no_text_evidence": 44
+  }
+ },
+ "rounds": {
+  "1": {
+   "NOT SUFFICIENT": 460,
+   "SUFFICIENT": 746,
+   "INCOMPLETE": 182
+  },
+  "2": {
+   "INCOMPLETE": 135,
+   "SUFFICIENT": 47
+  },
+  "3": {
+   "INCOMPLETE": 103,
+   "SUFFICIENT": 32
+  }
+ },
+ "generated": "2026-11-27 23:22",
+ "split": "test",
+ "retriever": "hybrid \u03b1=0.7, restricted to the question's paper",
+ "source": "data/qasper_gt/test.jsonl + data/benchmark/retrieval_paper.jsonl",
+ "recoverable": {
+  "answerable_abstain_ns": 381,
+  "complete_by_k10": 152,
+  "complete_by_k15": 234
+ }
+}

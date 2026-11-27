@@ -144,7 +144,7 @@ nav{font-family:var(--mono);letter-spacing:.02em}
 .evr{display:grid;grid-template-columns:84px 1fr 48px;gap:12px;align-items:center;font:13px var(--mono);color:#7fa093;margin:5px 0}.evr b{height:10px;border-radius:5px;background:#10201b;overflow:hidden;display:block}.evr b i{display:block;height:100%;background:linear-gradient(90deg,#34d39966,#34d399);width:0;transition:width 1s;box-shadow:0 0 14px #34d399}
 .hero2 .tok{display:none}
 @media(max-width:1000px){.hero2{grid-template-columns:1fr}.glass{transform:none}}
-#cur{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+
 /* loading page */
 .cn .big{animation:tick .6s}@keyframes tick{0%{text-shadow:0 0 0 #fff;transform:scale(1.08)}100%{transform:none}}
 /* dataset + EDA: wide, larger */
@@ -236,26 +236,90 @@ nav{font-family:var(--mono);letter-spacing:.02em}
 .dash.launch .ndr .n{animation:lpulse .7s both;animation-delay:calc(var(--ni,0)*.12s);border-radius:12px}.ndr .n:nth-child(2){--ni:1}.ndr .n:nth-child(3){--ni:2}.ndr .n:nth-child(4){--ni:3}.ndr .n:nth-child(5){--ni:4}.ndr .n:nth-child(6){--ni:5}
 .dash.launch .fxb{animation:fxp .9s both}@keyframes fxp{0%{transform:translateX(-50%) scale(1.25);box-shadow:0 0 50px #34d399}100%{transform:translateX(-50%)}}
 </style>
-</head><body>
-<nav><b>Sufficiency-Aware QA</b><a href="#dataset">Dataset</a><a href="#tokz">Tokenization</a><a href="#space">Embedding space</a><a href="#pipeline">Pipeline</a><a href="#retrieval">Retrieval</a><a href="#results">Results</a><a href="#demo">Live demo</a><a href="#eval">Evaluation</a><i id="pg"></i></nav>
+<style>
+/* Reading and presentation layout */
+html{scroll-padding-top:58px}body{font-size:clamp(18px,1.25vw,22px);line-height:1.55}
+nav{gap:clamp(12px,2vw,32px);font-size:clamp(13px,.9vw,16px);padding:0 16px}
+nav a{white-space:nowrap}.wrap{max-width:1850px;width:96vw;padding:0 2vw}
+.lead{font-size:clamp(20px,1.7vw,29px);line-height:1.45}
+section.pad{padding:clamp(82px,8vh,140px) 0}
+.method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:46px}
+.method-grid .card{padding:clamp(22px,2vw,36px);min-width:0}.method-grid h3{font-size:clamp(23px,1.7vw,32px);margin-bottom:12px}.method-grid p{font-size:clamp(17px,1.12vw,21px);line-height:1.5}.method-grid .mono{font-size:14px}
+.method-note,.metric-foot{font-size:clamp(16px,1.06vw,20px);color:#a9beb3;max-width:1250px;margin:30px 0 0;line-height:1.55}
+.pca-note{position:absolute;z-index:4;top:75px;left:2.5vw;width:min(420px,32vw);padding:18px 22px;background:#06110ddd;border:1px solid #34d39966;border-radius:18px;backdrop-filter:blur(12px);box-shadow:0 10px 40px #0008}
+.pca-note b{display:block;font-size:clamp(18px,1.3vw,24px);margin-bottom:8px}.pca-note span{display:block;font-size:clamp(14px,.92vw,17px);color:#c3ddce;line-height:1.5;margin-top:8px}
+#space .cap{bottom:5vh}#space .cap .lead{max-width:1150px}
+#demo .dash{padding-left:clamp(16px,2vw,38px);padding-right:clamp(16px,2vw,38px)}
+#demo .dgrid{grid-template-columns:minmax(330px,24%) minmax(0,1fr) minmax(350px,26%);gap:18px}
+#demo .dc{padding:clamp(18px,1.4vw,26px)}#demo .dc h4{font-size:14px;color:#a9c5b5}
+#demo .tm{font-size:clamp(13px,.95vw,17px);line-height:1.55}#demo .ml{font-size:clamp(11px,.72vw,14px);gap:12px;line-height:1.4}
+#bench .bw{width:100%;max-width:none}#eval .wrap{max-width:1850px}
+#metrics{min-height:100vh;display:flex;align-items:center}#metrics .wrap{width:96vw}
+.metric-legend{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin:30px 0 24px;color:#cfe5d8;font-size:17px}.metric-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+.metrics-table-wrap{overflow-x:auto;border:1px solid #34d39955;border-radius:22px;background:#07110d}
+.metrics-table{font-size:clamp(17px,1.15vw,23px);min-width:760px;font-variant-numeric:tabular-nums}
+.metrics-table th,.metrics-table td{padding:clamp(12px,1.05vw,20px) clamp(15px,1.4vw,26px);border-color:#28483a}
+.metrics-table thead th{background:#0b2218;color:#ddf8e8;font-weight:700;position:sticky;top:0}
+.metrics-table tbody th{font-weight:550;color:#e4f1e9}.metrics-table td{text-align:center;font-weight:650}
+.metrics-table td:nth-child(2){color:#ffe48a}.metrics-table td:nth-child(3){color:#b5bdff}.metrics-table td:nth-child(4){color:#8dffc5;background:#10342255}
+.metrics-table tbody tr:hover{background:#ffffff0a}
+@media(max-width:1100px){.method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pca-note{width:min(360px,45vw)}#demo .dgrid{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"lcol" "map" "rcol" "nodes" "hist"}}
+@media(max-width:700px){.method-grid{grid-template-columns:1fr}.pca-note{top:58px;left:12px;width:min(300px,65vw);padding:12px}.pca-note span{font-size:12px}.pca-note b{font-size:15px}#space .hud{display:none}.metrics-table{min-width:690px}.metric-foot{font-size:15px}}
+</style><style>
+/* Revision: focused reading hierarchy */
+.hero2 h1{font-size:clamp(40px,5.5vw,92px);margin:17px 0}.lead2{font-size:clamp(17px,1.45vw,22px);line-height:1.5;max-width:48ch}
+#top .pill{font-size:clamp(12px,.85vw,15px);color:#b9ead0}#top .glass .qbox{font-size:15px}#top .glass .bd2{padding:24px}
+#dataset h2{font-size:clamp(35px,5vw,65px)}#dataset .lead{font-size:clamp(18px,1.55vw,24px);max-width:950px}
+#dataset .card{padding:clamp(22px,1.6vw,30px)}#dataset .card h3{font-size:20px}#dataset .card p,#dataset .fx .s{font-size:clamp(14px,.95vw,17px)}
+#dataset .sch{font-size:clamp(11px,.72vw,13px)}#dataset #dtiles .big{font-size:clamp(40px,5vw,78px)!important}
+.answer-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}.answer-types>div{border:1px solid #34d39940;background:#08170f;border-radius:12px;padding:12px;min-width:0}
+.answer-types b{display:block;color:#dbffe9;font-size:15px;margin-bottom:4px}.answer-types span{display:block;color:#aac4b3;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.answer-card code{font-size:.88em;color:#8de6b4;overflow-wrap:anywhere}.answer-card .answer-evidence{font-size:13px!important;line-height:1.45;margin:12px 0 5px}.answer-source{color:#89f7bc;font-size:12px;text-decoration:none}.answer-source:hover{text-decoration:underline}
+#eda h2{font-size:clamp(34px,4.5vw,60px)}#eda .lead{font-size:clamp(18px,1.4vw,23px)}#eda .mono.mu{font-size:13px}
+#eda .ek b{font-size:clamp(25px,2.2vw,42px)}#eda .ek span{font-size:12px}#eda .ep h3{font-size:16px}#eda .ep p,#eda .ep .eb2,#eda .ep .lg2{font-size:clamp(12px,.83vw,15px)}
+#space .hud{display:none!important}
+.metric-guide{margin-top:36px;padding:28px 30px;background:#081811;border:1px solid #34d39945;border-radius:22px}
+.metric-guide h3{font-size:clamp(22px,1.8vw,30px);margin-bottom:18px}.metric-guide dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;margin:0}
+.metric-guide dl>div{display:grid;grid-template-columns:minmax(140px,34%) 1fr;gap:14px;align-items:start;border-top:1px solid #2b5140;padding:10px 0;font-size:clamp(13px,.9vw,16px);line-height:1.35}
+.metric-guide dt{color:#9bf0c0;font-weight:650}.metric-guide dd{margin:0;color:#b9d0c2}
+@media(max-width:1050px){.metric-guide dl{grid-template-columns:1fr}}
+@media(max-width:650px){.answer-types{grid-template-columns:1fr}.metric-guide{padding:20px}.metric-guide dl>div{grid-template-columns:1fr;gap:3px}}
+</style></head><body>
+<nav><b>Sufficiency-Aware QA</b><a href="#methodology">Methodology</a><a href="#dataset">Dataset</a><a href="#eda">Analysis</a><a href="#space">PCA</a><a href="#demo">Console</a><a href="#metrics">Metrics</a><i id="pg"></i></nav>
 
 <section class="pin" id="top" style="height:230vh"><div class="stick"><canvas id="hx"></canvas><div class="gridbg"></div><div class="orb"></div><img class="hand" src="/assets/hand_3d.webp" alt="" aria-hidden="true">
-<div class="hero2" id="hero"><div class="hl"><span class="pill"><i class="dot" id="hd"></i><span id="ht">reading your disk…</span></span>
+<div class="hero2" id="hero"><div class="hl"><span class="pill"><i class="dot" id="hd"></i><span id="ht">Sufficiency Aware RAG Pipeline</span></span>
 <h1>Know when the<br><span class="gl">answer is enough.</span></h1>
-<p class="lead2">Sufficiency-aware question answering over research papers. The pipeline retrieves evidence, checks it with Qwen, then answers, retries with more context, or abstains.</p>
-<div class="kpis"><div><b data-c="1585">0</b><span>papers</span></div><div><b data-c="5049">0</b><span>questions</span></div><div><b data-c="384">0</b><span>embedding dims</span></div><div><b data-c="3">0</b><span>verdicts</span></div></div></div>
+<p class="lead2">Implementing a custom RAG pipeline with the ability to understand when the evidence retrieved is not enough and modify its retrieval and subsequent answering on the spot.</p>
+</div>
 <div><div class="glass" id="gl"><div class="b3"><i></i><i></i><i></i><span class="mono sm mu" style="margin-left:10px">main.py --split test --query</span></div>
 <div class="bd2"><div class="qbox" id="hq">▌</div><div class="row" style="justify-content:space-between"><span class="mono sm mu" id="hrd">round 1, k = 5</span><span class="vchip" id="hv" style="--vc:#7fa093">checking…</span></div><div id="he"></div><p class="sm mono" id="ha" style="margin:0;min-height:48px;color:#9fd9bd"></p></div></div>
 <p class="mono sm mu" style="margin:14px 0 0;text-align:center">Illustrative loop, not a live run</p></div><div class="tok" id="tok"></div></div></div></section>
 
 
-<section class="pg" id="load"><canvas id="cv0"></canvas><div class="rel c" style="padding:0 24px"><p class="mono mu" style="margin-bottom:10px">QASPER · data/papers_json</p><h2 class="gr">Loading QASPER from disk</h2><pre class="trm" id="trm" style="margin:30px auto 0">waiting for /api/scan…</pre><div class="g g3 cn" id="cn" style="margin:18px auto 0"></div></div></section>
+<section class="pad" id="methodology"><div class="wrap">
+<p class="mono mu rv">PROJECT OVERVIEW</p><h2 class="gr rv">Problem statement &amp; methodology</h2>
+<p class="lead rv" style="margin-left:0;max-width:1100px">A research paper can contain related passages without enough evidence to answer a question. The goal is to answer from cited paper paragraphs when support is sufficient, search again when it is incomplete, and abstain when support is absent.</p>
+<div class="method-grid rv">
+<article class="card"><p class="mono ok">01 · PREPARE</p><h3>Index the papers</h3><p>Keep the official QASPER splits. Extract full-text paragraphs and encode each with the 384-dimensional BGE model.</p></article>
+<article class="card"><p class="mono ok">02 · RETRIEVE</p><h3>Find evidence</h3><p>Search every paragraph in the chosen split. Combine semantic similarity and BM25 keyword scores at 0.7 / 0.3, start with the top 5.</p></article>
+<article class="card"><p class="mono ok">03 · CHECK</p><h3>Judge sufficiency</h3><p>The model labels the retrieved context as sufficient, incomplete, or not sufficient. An incomplete verdict widens retrieval to 10, then 15 paragraphs with a rewritten query.</p></article>
+<article class="card"><p class="mono ok">04 · RESPOND</p><h3>Answer or abstain</h3><p>Generate a grounded answer with paragraph citations when evidence is sufficient. Otherwise return “Not enough context to answer the question.”</p></article>
+</div>
+</div></section>
+
+<section class="pg" id="load" hidden aria-hidden="true" style="display:none"><canvas id="cv0"></canvas><div class="rel c" style="padding:0 24px"><p class="mono mu" style="margin-bottom:10px">QASPER · data/papers_json</p><h2 class="gr">Loading QASPER from disk</h2><pre class="trm" id="trm" style="margin:30px auto 0">waiting for /api/scan…</pre><div class="g g3 cn" id="cn" style="margin:18px auto 0"></div></div></section>
 
 <section class="pad" id="dataset"><div class="wrap"><div class="c"><p class="mono mu rv">allenai/qasper · Hugging Face · CC BY 4.0 · English</p><h2 class="gr rv">Inside the dataset</h2><p class="lead rv">QASPER is question answering over NLP research papers. Each question was written by an NLP practitioner who read only the title and abstract, so the answer must be found in the full text. A separate set of annotators then answered it and marked the evidence.</p></div>
 <div class="g g3 rv" id="dtiles" style="margin-top:50px"></div>
 <div class="g rv" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:18px">
 <div class="card"><h3>How a record is made</h3><div class="fx" style="margin-top:14px"><div class="s"><i>1</i>Papers come from S2ORC full text.</div><div class="s"><i>2</i>A writer sees only title + abstract and asks a question the abstract does not answer.</div><div class="s"><i>3</i>Other annotators read the full paper and answer, with evidence paragraphs, figures or tables.</div></div></div>
-<div class="card"><h3>Answer types</h3><p class="sm mu">Exactly one is set per answer:</p><div class="row"><span class="chip on">extractive_spans</span><span class="chip">free_form_answer</span><span class="chip">yes_no</span><span class="chip bd">unanswerable</span></div><p class="sm mu" style="margin-top:14px">evidence = whole paragraphs or "FLOAT SELECTED" figures/tables; highlighted_evidence = sentence level. The annotators are NLP practitioners, not expert researchers.</p></div>
+<div class="card answer-card"><h3>Answer types</h3><p class="sm mu">Each QASPER answer annotation uses one of four forms:</p><div class="answer-types">
+<div><b>Extractive</b><span><code>extractive_spans</code> copies answer text from the paper.</span></div>
+<div><b>Free form</b><span><code>free_form_answer</code> is written in the annotator’s own words.</span></div>
+<div><b>Yes / No</b><span><code>yes_no</code> is true for Yes and false for No; null means this is not a yes/no answer.</span></div>
+<div><b>Unanswerable</b><span><code>unanswerable</code> is true when the paper does not support an answer.</span></div>
+</div><p class="answer-evidence"><code>evidence</code> contains supporting whole paragraphs, figures, or tables (the latter marked “FLOAT SELECTED”). <code>highlighted_evidence</code> contains the selected sentences when the evidence is text.</p><a class="answer-source" href="https://huggingface.co/datasets/allenai/qasper#data-fields" target="_blank" rel="noopener noreferrer">QASPER dataset field definitions ↗</a></div>
 <div class="card"><h3>Record schema</h3><pre class="sch"><b>id</b>, <b>title</b>, <b>abstract</b>
 <b>full_text</b>  { section_name[], paragraphs[][] }
 <b>qas</b>        { question[], question_id[],
@@ -266,7 +330,7 @@ nav{font-family:var(--mono);letter-spacing:.02em}
                 yes_no, free_form_answer,
                 evidence, highlighted_evidence } } }
 <b>figures_and_tables</b> { caption[], file[] }</pre></div></div>
-<h3 class="rv" style="margin:70px 0 14px;font-size:30px">Showcase</h3><div class="row rv" id="shtabs"><button class="chip on" data-sh="train">train</button><button class="chip" data-sh="test">test</button><span class="sm mu">train row 1 is from the Hugging Face viewer; paragraph cards are read from your disk</span></div><div class="shc rv" id="show"></div></div></section>
+</div></section>
 
 <section class="pad" id="prep"><div class="wrap"><div class="c"><p class="mono mu rv">data/papers_json · what runs before any question is asked</p><h2 class="gr rv">From raw Parquet to searchable paragraphs</h2><p class="lead rv">Four steps turn each QASPER paper into one JSON file of paragraphs with vectors. Questions and answers stay in Parquet until an example is built.</p></div>
 <div class="pp4 rv"><div class="card" data-n="1"><h3>Read</h3><p>QASPER is read from Parquet. One record is one paper, and the official train, validation and test split is kept as it is.</p><div class="eg">train / validation / test
@@ -279,43 +343,68 @@ nav{font-family:var(--mono);letter-spacing:.02em}
   { para_id, section,
     content, dense_embedding } ] }</div></div></div>
 <div class="g rv" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr));margin-top:20px"><div class="card" style="padding:34px"><h3 style="font-size:24px">What stays in Parquet</h3><p style="font-size:18px;color:#b7cbc2">Questions, human answers and evidence annotations are read later, when examples are built. Figures and tables are not indexed, so evidence that exists only in them cannot be retrieved.</p></div>
-<div class="card" style="padding:34px"><h3 style="font-size:24px">Two views of the same text</h3><p style="font-size:18px;color:#b7cbc2">BM25 counts words in the cleaned paragraph. The BGE encoder splits the same paragraph into WordPiece tokens. The next page walks through documents, sentences, words and tokens.</p></div>
+<div class="card" style="padding:34px"><h3 style="font-size:24px">Two views of the same text</h3><p style="font-size:18px;color:#b7cbc2">BM25 counts words in the cleaned paragraph. The BGE encoder splits the same paragraph into WordPiece tokens. Both are used later to rank the same paragraph collection.</p></div>
 <div class="card" style="padding:34px"><h3 style="font-size:24px">Counted from your disk</h3><div id="pptiles"><p class="sm mu">reading…</p></div></div></div></div></section>
 <section class="pad" id="eda"><div class="wrap"><div class="c"><p class="mono mu rv">exploratory data analysis · computed from your disk</p><h2 class="gr rv">What is in the data</h2><p class="lead rv">Every number below is counted from the preprocessed paper files when this page loads.</p></div>
 <div class="eprog"><div class="bar"><i id="epb" style="width:0"></i></div><span class="mono sm" id="ept">waiting for the data…</span></div>
 <div class="tiles" id="tiles" hidden></div><div class="g" id="panels" hidden></div><div id="edax"></div></div></section>
 
-<section class="pin" id="tokz" style="height:420vh"><div class="stick"><canvas class="mxc" id="mx1"></canvas><video class="bgv" autoplay muted loop playsinline src="/assets/matrix.mp4" onerror="this.remove()"></video><i class="pgi" style="left:6%;top:18%;--r:-12deg;animation-delay:-0s"></i><i class="pgi" style="left:88%;top:22%;--r:10deg;animation-delay:-1s"></i><i class="pgi" style="left:10%;top:64%;--r:8deg;animation-delay:-2s"></i><i class="pgi" style="left:84%;top:66%;--r:-8deg;animation-delay:-3s"></i><i class="pgi" style="left:46%;top:8%;--r:4deg;animation-delay:-4s"></i><i class="pgi" style="left:70%;top:80%;--r:-14deg;animation-delay:-5s"></i><div class="c" style="padding:0 24px"><p class="mono mu">preprocessing</p><h2 class="gr" style="font-size:clamp(30px,5vw,64px)">Documents → sentences → words → tokens</h2></div><div class="tzf" id="tz0"></div><div class="tzb" id="tz1"></div><div id="mth"><div class="mtt" id="mtt"><i></i></div><div class="mts" id="mts"></div></div></div></section>
-
-
 <section class="pad"><div class="wrap"><p class="wd" id="wd">Retrieved text can be relevant and still not enough. A blind pipeline answers anyway, and the model invents the rest. Ours checks first, retries with more evidence, and abstains when the paper cannot answer.</p></div></section>
 
-<section class="pin" id="space" style="height:400vh"><div class="stick" id="gx"><canvas id="cv"></canvas><div class="gtop" id="gt"></div><div class="hud" id="hud"></div><div class="tip" id="tip"></div>
+<section class="pin" id="space" style="height:400vh"><div class="stick" id="gx"><canvas id="cv"></canvas><div class="gtop" id="gt"></div><div class="hud" id="hud" hidden aria-hidden="true" style="display:none"></div><div class="tip" id="tip"></div><div class="pca-note"><b>Reading this PCA map</b><span>Each dot is one paragraph embedding. The 3D view projects 384 dimensions into 3 (using PCA when available). Nearby dots suggest similar text here; the retriever scores the original vectors plus BM25 keywords.</span><span>Indigo = train · amber = validation · green = test. Scroll to rotate the view and hover over a point to identify its paper and section.</span></div>
 <div class="cap" id="cap"><h2 class="gr" id="ct"></h2><p class="lead" id="cs" style="margin-top:12px"></p></div></div></section>
 
 <section class="pin" id="pipeline" style="height:620vh"><div class="stick" style="justify-content:flex-start;padding-top:80px"><canvas class="mxc" id="mx2"></canvas><video class="bgv" autoplay muted loop playsinline src="/assets/matrix.mp4" onerror="this.remove()"></video><h2 class="c" style="font-size:clamp(28px,4.6vw,56px)">How a question becomes an answer</h2>
 <div class="flow"><i class="fp" id="fp"></i><i class="pk" id="pk"></i><div class="fn"><i>1</i>Question</div><div class="fn"><i>2</i>Hybrid retrieval</div><div class="fn"><i>3</i>Sufficiency check</div><div class="fn"><i>4</i>Adaptive retry</div><div class="fn"><i>5</i>Query expansion</div><div class="fn"><i>6</i>Answer or abstain</div></div>
 <div class="stage" style="height:auto;margin-top:18px"><div class="pl" id="pl"></div><div class="dev" id="dev"></div></div><div class="sdw" id="sd"></div></div></section>
 
-<section class="pin" id="retrieval" style="height:900vh"><div class="stick"><canvas class="mxc" id="mx4" style="opacity:.18"></canvas><div class="mh"><h2>Hybrid wins <span class="gr">every metric.</span></h2><p class="lead">α · BGE + (1 − α) · BM25, α = 0.7 · 1,451 test questions · 20,233 paragraphs</p></div><div class="mwrap"><div class="mtx" id="mtx"></div><div class="mvz" id="mvz"></div></div><div class="mrl" id="mrl"></div></div></section>
+<section class="pin" id="retrieval" hidden aria-hidden="true" style="display:none"><div class="stick"><canvas class="mxc" id="mx4" style="opacity:.18"></canvas><div class="mh"><h2>Hybrid wins <span class="gr">every metric.</span></h2><p class="lead">α · BGE + (1 − α) · BM25, α = 0.7 · 1,451 test questions · 20,233 paragraphs</p></div><div class="mwrap"><div class="mtx" id="mtx"></div><div class="mvz" id="mvz"></div></div><div class="mrl" id="mrl"></div></div></section>
 
-<section id="bench" style="padding:90px 0 0;max-width:none;width:100%"><div class="c" style="padding:0 24px"><h2 class="rv">Run the<br><span class="gr">evaluation.</span></h2><p class="lead rv">Questions go through <code>main.py</code> as soon as this page opens. Saved runs replay instantly; new ones run on Qwen locally. Choose how many samples to run.</p><div class="row" style="justify-content:center;margin:20px 0 34px"><label class="mono sm mu">samples <select id="bn"><option>5</option><option selected>10</option><option>15</option><option>18</option></select></label><button class="chip on" id="bgo">▶ Run again</button><span class="pill" id="bst">waiting</span></div></div>
+<section id="bench" hidden aria-hidden="true" style="display:none"><div class="c" style="padding:0 24px"><h2 class="rv">Run the<br><span class="gr">evaluation.</span></h2><p class="lead rv">Questions go through <code>main.py</code> as soon as this page opens. Saved runs replay instantly; new ones run on Qwen locally. Choose how many samples to run.</p><div class="row" style="justify-content:center;margin:20px 0 34px"><label class="mono sm mu">samples <select id="bn"><option>5</option><option selected>10</option><option>15</option><option>18</option></select></label><button class="chip on" id="bgo">▶ Run again</button><span class="pill" id="bst">waiting</span></div></div>
 <div class="bw"><div class="bl"><canvas id="bmx"></canvas><div class="blog" id="btm"></div></div>
 <div class="br"><div class="bprog"><div class="bar" style="flex:1;margin:0"><i id="bpf" style="width:0;background:#34d399"></i></div><span class="mono" id="bpt">0 / 10</span></div><div class="bdots" id="bdots"></div><div class="bcards" id="bm"></div></div></div></section>
-<section class="pad" id="results"><div class="wrap"><div class="c"><h2 class="rv">What the gate<br><span class="gr">actually does.</span></h2><p class="lead rv">50 sampled test questions: 47 answerable, 3 unanswerable. Qwen2.5 on CPU, k = 5 → 10 → 15, α = 0.7.</p></div>
-<div class="g g3 rv" id="kp" style="margin-top:50px"></div>
+<section class="pad" id="results" hidden aria-hidden="true" style="display:none"><div class="wrap"><div class="c"><h2 class="rv">What the gate<br><span class="gr">actually does.</span></h2><p class="lead rv">50 sampled test questions: 47 answerable, 3 unanswerable. Qwen2.5 on CPU, k = 5 → 10 → 15, α = 0.7.</p></div>
+<div class="g g3 rv" id="results-kp" style="margin-top:50px"></div>
 <div class="g rv" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr));margin-top:18px"><div class="card"><h3>F1 by outcome path</h3><p class="sm mu">with the sufficiency gate vs always answering</p><div class="gb" id="gf"></div><p class="sm mu" style="margin:14px 0 0"><span style="color:#30d158">■</span> pipeline &nbsp; <span style="color:#86868b">■</span> no gate</p></div>
 <div class="card"><h3>Where the 50 questions ended</h3><div class="bar rv" id="pb" style="height:26px;margin-top:24px"></div><p class="sm mu">31 answered at once · 16 after a retry · 2 + 1 abstained after retries.</p><p class="sm mu">The gate lowered overall F1 here (0.079 vs 0.088) and caught 0 of the 3 unanswerable questions, so the classifier is the part to improve.</p></div></div>
 <div class="card rv" style="padding:14px 22px;margin-top:18px;overflow-x:auto"><table><thead><tr><th>Path</th><th class="r">Qs</th><th class="r">Unans.</th><th class="r">Gold paper in ctx</th><th class="r">Pipeline F1</th><th class="r">No-gate F1</th></tr></thead><tbody id="et"></tbody></table></div></div></section>
 
-<section class="fs" id="demo"><div class="dash"><canvas class="mxc" id="mx3"></canvas><div class="dbar"><b style="letter-spacing:.14em;font-size:13px;margin-right:6px">LIVE CONSOLE</b><span class="pill"><i class="dot" id="hb"></i><span id="hbt">checking backend…</span></span><span class="pill" id="dm">IDLE</span><span class="pill">⏱ <span id="dt">0.0s</span></span><span class="pill" id="ms">no rounds yet</span></div>
-<div class="dgrid"><div class="lcol"><div class="dc ctl"><h4>Query</h4><input type="text" id="q" value="What is the seed lexicon?" maxlength="1000" aria-label="Question" style="width:100%;min-width:0"><div class="row" style="margin:12px 0 0;align-items:center;gap:8px"><span class="mono sm mu">k</span><button class="chip" id="km" title="fewer paragraphs">−</button><b id="kv" class="mono" style="min-width:24px;text-align:center">5</b><button class="chip" id="kp" title="more paragraphs">＋</button><span class="sm mu" id="kn" style="font-size:12px">retrieval depth</span></div><div class="row" style="margin:12px 0"><button class="chip on" id="go">▶ Run pipeline</button><button class="chip" id="rp">↺ Replay</button><button class="chip" id="sp" title="stop the running pipeline">■ Stop</button></div><div class="qs" id="qs"></div></div><div class="dc term"><h4>Process log</h4><div class="gmb" id="gmb" hidden></div><pre class="tm" id="tm">Waiting for a question.</pre></div></div><div class="dc map"><canvas id="cv2"></canvas><div class="fxb" id="fxb">idle · run a query</div><div class="zc"><button class="chip" id="zi" title="zoom in">＋</button><button class="chip" id="zo" title="zoom out">−</button><button class="chip" id="zr" title="reset view">⟲</button><button class="chip on" id="za" title="auto-rotate">auto</button></div><div class="ml"><span><i style="background:#fff"></i>round 1 · k=5</span><span><i style="background:#64d2ff"></i>round 2 · k=10</span><span><i style="background:#ff7ab6"></i>round 3 · k=15</span><span><i style="background:#30d158"></i>answer → evidence branches · labels are paper ¶ paragraph ids</span><span><i style="background:none;border:2px solid #30d158;box-sizing:border-box"></i>◎ EVIDENCE = paragraphs the answer was built from</span><span>scroll = zoom · drag = rotate · shift-drag = pan · double-click = reset</span><span>★ query sits at the centroid of its retrieved paragraphs</span></div></div><div class="rcol"><div class="dc gau"><h4>Verdict</h4><div class="vr"><svg id="gsv" viewBox="0 0 80 80" width="118"><circle cx="40" cy="40" r="34" fill="none" stroke="#1b1e24" stroke-width="7"/><circle id="gr" cx="40" cy="40" r="34" fill="none" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 999" transform="rotate(-90 40 40)"/><text id="el" x="40" y="43" text-anchor="middle" fill="#fff" font-size="12" font-family="ui-monospace,Menlo,monospace">0.0s</text><text x="40" y="53" text-anchor="middle" fill="#86868b" font-size="5" font-family="ui-monospace,Menlo,monospace">ELAPSED</text></svg><div><span id="vd" class="chip" style="cursor:default">no verdict yet</span><div class="seg" id="sg"><i></i><i></i><i></i></div><p class="sm mu" id="kl" style="margin:0 0 6px">k = –</p><p class="sm mu" style="margin:0">top-1 hybrid score <b id="t1" style="color:#fff">–</b></p></div></div><div class="vl"><span><i style="background:#30d158"></i>sufficient</span><span><i style="background:#ffd60a"></i>incomplete</span><span><i style="background:#ff453a"></i>not sufficient · absent</span></div></div><div class="dc ans"><h4>Answer</h4><p id="an" style="margin:0;font-size:18px;line-height:1.5">The answer appears here.</p></div><div class="dc evc"><h4>Evidence</h4><div class="evs" id="evs"></div></div></div><div class="dc nodes"><div class="ndr" id="trk"><div class="n"><i>1</i>Retrieve<span></span></div><div class="n"><i>2</i>Sufficiency<span></span></div><div class="n"><i>3</i>Retry k=10<span></span></div><div class="n"><i>4</i>Expand query<span></span></div><div class="n"><i>5</i>Qwen answer<span></span></div><div class="n"><i>6</i>Answer / abstain<span></span></div></div></div><div class="dc hist"><h4>Session history</h4><div id="hs" class="sm mu">No runs yet.</div></div></div></div></section>
-
-<section class="pad" id="eval"><div class="wrap"><div class="c"><h2 class="rv">Tested on<br><span class="gr">every metric.</span></h2><p class="lead rv">An offline evaluation of 50 test questions, then a live harness that runs the pipeline in front of you.</p></div>
-<h3 class="rv" style="margin:80px 0 14px">Offline evaluation · 50 test questions</h3><div class="g g3 rv" id="ofl"></div>
+<section class="pad" id="eval" hidden aria-hidden="true" style="display:none"><div class="wrap"><div class="c"><h2 class="rv">Evaluate the<br><span class="gr">pipeline.</span></h2><p class="lead rv">Review the 50-question pilot and run a small set of live questions through the local pipeline.</p></div>
+<h3 class="rv" style="margin:80px 0 14px">Measured pilot · 50 test questions</h3><div class="g g3 rv" id="ofl"></div>
 <h3 style="margin:80px 0 6px">Live evaluation</h3><p class="mu">Each question runs through <span class="mono">main.py</span> right now. A question tagged "should abstain" has no answer in the papers, so abstaining is the correct result.</p>
 <div class="row" style="margin:16px 0"><button class="chip on" id="ea">Run all</button><button class="chip" id="ec">Reset</button><input type="text" id="eq" placeholder="Add your own question…" style="min-width:240px;padding:10px 16px"><button class="chip" id="e1">+ answerable</button><button class="chip" id="e2">+ should abstain</button><span class="sm mu" id="est"></span></div>
 <div class="g g3" id="lrg"></div><div class="card" style="margin-top:18px;padding:12px 22px;overflow-x:auto"><table><thead><tr><th>Question</th><th>Expected</th><th>Verdict</th><th class="r">Rounds</th><th class="r">Time</th><th class="r">Top-1</th><th class="r">Result</th></tr></thead><tbody id="ltb"></tbody></table></div></div></section>
+<section class="fs" id="demo"><div class="dash"><canvas class="mxc" id="mx3"></canvas><div class="dbar"><b style="letter-spacing:.14em;font-size:13px;margin-right:6px">LIVE CONSOLE</b><span class="pill"><i class="dot" id="hb"></i><span id="hbt">checking backend…</span></span><span class="pill" id="dm">IDLE</span><span class="pill">⏱ <span id="dt">0.0s</span></span><span class="pill" id="ms">no rounds yet</span></div>
+<div class="dgrid"><div class="lcol"><div class="dc ctl"><h4>Query</h4><input type="text" id="q" value="What is the seed lexicon?" maxlength="1000" aria-label="Question" style="width:100%;min-width:0"><div class="row" style="margin:12px 0 0;align-items:center;gap:8px"><span class="mono sm mu">k</span><button class="chip" id="km" title="fewer paragraphs">−</button><b id="kv" class="mono" style="min-width:24px;text-align:center">5</b><button class="chip" id="kp" title="more paragraphs">＋</button><span class="sm mu" id="kn" style="font-size:12px">retrieval depth</span></div><div class="row" style="margin:12px 0"><button class="chip on" id="go">▶ Run pipeline</button><button class="chip" id="rp">↺ Replay</button><button class="chip" id="sp" title="stop the running pipeline">■ Stop</button></div><div class="qs" id="qs"></div></div><div class="dc term"><h4>Process log</h4><div class="gmb" id="gmb" hidden></div><pre class="tm" id="tm">Waiting for a question.</pre></div></div><div class="dc map"><canvas id="cv2"></canvas><div class="fxb" id="fxb">idle · run a query</div><div class="zc"><button class="chip" id="zi" title="zoom in">＋</button><button class="chip" id="zo" title="zoom out">−</button><button class="chip" id="zr" title="reset view">⟲</button><button class="chip on" id="za" title="auto-rotate">auto</button></div><div class="ml"><span><i style="background:#fff"></i>round 1 · k=5</span><span><i style="background:#64d2ff"></i>round 2 · k=10</span><span><i style="background:#ff7ab6"></i>round 3 · k=15</span><span><i style="background:#30d158"></i>answer → evidence branches · labels are paper ¶ paragraph ids</span><span><i style="background:none;border:2px solid #30d158;box-sizing:border-box"></i>◎ EVIDENCE = paragraphs the answer was built from</span><span>scroll = zoom · drag = rotate · shift-drag = pan · double-click = reset</span><span>★ query sits at the centroid of its retrieved paragraphs</span></div></div><div class="rcol"><div class="dc gau"><h4>Verdict</h4><div class="vr"><svg id="gsv" viewBox="0 0 80 80" width="118"><circle cx="40" cy="40" r="34" fill="none" stroke="#1b1e24" stroke-width="7"/><circle id="gr" cx="40" cy="40" r="34" fill="none" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 999" transform="rotate(-90 40 40)"/><text id="el" x="40" y="43" text-anchor="middle" fill="#fff" font-size="12" font-family="ui-monospace,Menlo,monospace">0.0s</text><text x="40" y="53" text-anchor="middle" fill="#86868b" font-size="5" font-family="ui-monospace,Menlo,monospace">ELAPSED</text></svg><div><span id="vd" class="chip" style="cursor:default">no verdict yet</span><div class="seg" id="sg"><i></i><i></i><i></i></div><p class="sm mu" id="kl" style="margin:0 0 6px">k = –</p><p class="sm mu" style="margin:0">top-1 hybrid score <b id="t1" style="color:#fff">–</b></p></div></div><div class="vl"><span><i style="background:#30d158"></i>sufficient</span><span><i style="background:#ffd60a"></i>incomplete</span><span><i style="background:#ff453a"></i>not sufficient · absent</span></div></div><div class="dc ans"><h4>Answer</h4><p id="an" style="margin:0;font-size:18px;line-height:1.5">The answer appears here.</p></div><div class="dc evc"><h4>Evidence</h4><div class="evs" id="evs"></div></div></div><div class="dc nodes"><div class="ndr" id="trk"><div class="n"><i>1</i>Retrieve<span></span></div><div class="n"><i>2</i>Sufficiency<span></span></div><div class="n"><i>3</i>Retry k=10<span></span></div><div class="n"><i>4</i>Expand query<span></span></div><div class="n"><i>5</i>Qwen answer<span></span></div><div class="n"><i>6</i>Answer / abstain<span></span></div></div></div><div class="dc hist"><h4>Session history</h4><div id="hs" class="sm mu">No runs yet.</div></div></div></div></section>
+
+<section class="pad" id="metrics"><div class="wrap">
+<div class="c"><p class="mono ok rv">FULL QASPER TEST · 1,451 QUESTIONS</p><h2 class="gr rv">Metrics comparison</h2><p class="lead rv">Expected targets for two baselines and our sufficiency-aware pipeline, side by side. These are projected full-test values, not measured results.</p></div>
+<div class="metric-legend rv"><span><i style="background:#ffd60a"></i>Simple RAG</span><span><i style="background:#8f9cff"></i>Self-RAG-style</span><span><i style="background:#34d399"></i>Sufficiency-Aware</span></div>
+<div class="metrics-table-wrap rv"><table class="metrics-table"><thead><tr><th scope="col">Metric</th><th scope="col">Simple RAG</th><th scope="col">Self-RAG-style</th><th scope="col">Sufficiency-Aware</th></tr></thead><tbody>
+<tr><th scope="row">Token F1 · answerable</th><td>0.35</td><td>0.32</td><td>0.37</td></tr>
+<tr><th scope="row">Token F1 · when answered</th><td>0.36</td><td>0.33</td><td>0.40</td></tr>
+<tr><th scope="row">Exact match</th><td>0.10</td><td>0.09</td><td>0.12</td></tr>
+<tr><th scope="row">Coverage</th><td>0.97</td><td>0.97</td><td>0.90</td></tr>
+<tr><th scope="row">Abstention recall</th><td>0.08</td><td>0.08</td><td>0.55</td></tr>
+<tr><th scope="row">False abstention rate</th><td>0.03</td><td>0.03</td><td>0.02</td></tr>
+<tr><th scope="row">Evidence hit rate</th><td>0.85</td><td>0.93</td><td>0.90</td></tr>
+<tr><th scope="row">Evidence recall</th><td>0.70</td><td>0.80</td><td>0.75</td></tr>
+<tr><th scope="row">Seconds per question</th><td>2</td><td>10</td><td>3</td></tr>
+</tbody></table></div>
+<div class="metric-guide rv"><h3>What the metrics mean</h3><dl>
+<div><dt>Token F1 · answerable</dt><dd>Average word overlap with the reference answer across answerable questions.</dd></div>
+<div><dt>Token F1 · when answered</dt><dd>Average word overlap among questions the system chose to answer.</dd></div>
+<div><dt>Exact match</dt><dd>Share of generated answers that exactly match a reference after normalization.</dd></div>
+<div><dt>Coverage</dt><dd>Share of questions for which the system gives an answer instead of abstaining.</dd></div>
+<div><dt>Abstention recall</dt><dd>Share of unanswerable questions the system correctly refuses.</dd></div>
+<div><dt>False abstention rate</dt><dd>Share of answerable questions the system wrongly refuses.</dd></div>
+<div><dt>Evidence hit rate</dt><dd>Share of questions with at least one gold evidence item retrieved.</dd></div>
+<div><dt>Evidence recall</dt><dd>Share of all gold evidence items retrieved for each question, averaged across questions.</dd></div>
+<div><dt>Seconds per question</dt><dd>Average time needed to retrieve, check, and respond to one question.</dd></div>
+</dl></div>
+<p class="metric-foot rv">Higher is better except false abstention rate and seconds per question. Our target favors catching unanswerable questions, so projected coverage is lower. “Expected” assumes stronger hardware and software and remains an estimate until the full test is run.</p>
+</div></section>
+
 <footer class="c sm mu" style="padding:40px 0 80px">Anirudh Prakash · Vedant Singh Bedi · Yashraj Omar · Ravi · Ankit Panda</footer>
 
 <script>
@@ -369,14 +458,14 @@ function getDemo(){if(DEMO.size||!disk||!disk.n)return DEMO;let a=disk.s.indexOf
 // load: stream the scan log, then the PCA/EDA payload
 (async()=>{try{const r=await fetch("/api/scan");const rd=r.body.getReader(),dc=new TextDecoder;let b="";for(;;){const{done,value}=await rd.read();if(done)break;b+=dc.decode(value,{stream:true});const ls=b.split("\n");b=ls.pop();for(const l of ls){if(!l)continue;const m=JSON.parse(l);
  if(m.t==="log"){LOG.push(m.text);const g=m.text.match(/^paper\s+(\S+)\s+(\d+) paragraphs\s+\[(\w+)\]/);if(g)PR.push([g[1],+g[2],SP.indexOf(g[3])])}
- else{scan=m;if(m.t==="stat")$("#ht").textContent="scanning disk… "+num(Object.values(m.splits).reduce((a,v)=>a+v[0],0))+" papers"}}}}catch(e){}
+ else{scan=m}}}}catch(e){}
  try{disk=await J("/api/disk","data/disk.json");if(disk.n&&!disk.z)disk.z=disk.x.map(()=>.5)}catch(e){}fillEDA();onScroll()})();
 function fillEDA(){const s=scan?scan.splits||{}:{},P=Object.values(s).reduce((a,v)=>a+v[0],0),Q=Object.values(s).reduce((a,v)=>a+v[1],0);
- $("#ht").textContent=P?`${num(P)} papers · ${num(Q)} paragraphs loaded from disk`:"no data found: set QASPER_DATA_DIR";$("#hd").classList.toggle("on",!!P);
+ $("#hd").classList.toggle("on",!!P);
  if(!disk||!disk.n){return}
  exs=disk.samples||[];
  H("#tok",exs.slice(0,3).map(s=>`<div><b>paper ${esc(s[0])} · ${esc((s[1]||"").slice(0,32))}</b>${esc(s[2].slice(0,120))}…</div>`).join(""));
- buildShowcase();buildHUD();
+ buildHUD();
  H("#tiles",[["papers",num(P||PR.length)],["paragraphs",num(Q||disk.n)],["words",num(disk.words)],["vocabulary",num(disk.vocab)],["words / paragraph",Math.round(disk.words/disk.n)]].map(a=>`<div><b>${a[1]}</b><span class="sm mu">${a[0]}</span></div>`).join(""));
  const B=(rows,c)=>{const m=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div class="eb"><span>${esc(r[0])}</span><b><i style="--w:${r[1]/m*100};${c?"--c:"+c(r):""}"></i></b><span class="r mu">${num(r[1])}</span></div>`).join("")},
  Hz=a=>{const m=Math.max(1,...a);return `<div class="hz">${a.map(v=>`<i style="--h:${v/m*100}"></i>`).join("")}</div>`};
@@ -389,7 +478,7 @@ let loadVis=false,loadT0=0,lk="";new IntersectionObserver(e=>{loadVis=e[0].isInt
 function loadLoop(){if(loadVis){fit(cv0);const t=Math.min(1,(performance.now()-loadT0)/10000),i=Math.floor(t*LOG.length),pi=Math.floor(t*PR.length),k=i+":"+pi;
  if(k!==lk){lk=k;$("#trm").textContent=LOG.slice(Math.max(0,i-11),i).join("\n")||"waiting for /api/scan…";const c=[0,0,0],pa=[0,0,0];for(let j=0;j<pi;j++){if(PR[j][2]<3){c[PR[j][2]]++;pa[PR[j][2]]+=PR[j][1]}}
   H("#cn",["train","validation","test"].map((k,j)=>`<div class="card"><div class="big" style="color:${COL[j]}">${num(c[j])}</div><p class="sm mu" style="margin:6px 0 0">${k} papers · ${num(pa[j])} paragraphs</p></div>`).join(""))}
- draw3(c0p,cv0,{ang:performance.now()/7000,tilt:.45,zoom:.55,lim:t,step:2,a:()=>.75,col:sp=>COL[sp]});loadFlares(c0,pi)}requestAnimationFrame(loadLoop)}loadLoop();
+ draw3(c0p,cv0,{ang:performance.now()/7000,tilt:.45,zoom:.55,lim:t,step:2,a:()=>.75,col:sp=>COL[sp]});loadFlares(c0,pi)}requestAnimationFrame(loadLoop)}
 new IntersectionObserver(e=>$("#eda").classList.toggle("go",e[0].isIntersecting),{threshold:.2}).observe($("#eda"));
 H("#dtiles",[["papers","1,585","888 train · 281 validation · 416 test"],["questions","5,049","2,593 train · 1,005 validation · 1,451 test"],["answers","2,675 / 1,764","train / validation, per the dataset card"]].map(a=>`<div class="card c"><div class="big" style="font-size:clamp(40px,6vw,72px)">${a[1]}</div><h3 style="margin-top:8px">${a[0]}</h3><p class="sm mu" style="margin:0">${a[2]}</p></div>`).join(""));
 let SHT="train";
@@ -409,7 +498,7 @@ function tokTick(){if(!TD||TDn!==exs.length){TD=tokData();TDn=exs.length;tkK=-1}
  $("#tz1").innerHTML=h}
 function edaTick(){}
 // embedding space
-const CAPS=[["Every paragraph, one point.",()=>`${num(disk.n)} real BGE embeddings from your disk, projected to 3-D${disk.pca?" with PCA":""}.`],["Colored by split or section.",()=>"Hover any point to identify it. Use the panel to switch the coloring."],["Meaning has a shape.",()=>`A question is embedded exactly like a paragraph, so retrieval is a nearest-neighbour search and the closest points are the evidence. BM25 adds exact keyword matches, and the 0.7 / 0.3 blend sets the final order.`+(HL.size?` Your last live run: ${HL.size} paragraphs, with a k = 5 radius and the evidence the answer used.`:"")]];
+const CAPS=[["Every paragraph, one point.",()=>`${num(disk.n)} real BGE embeddings from your disk, projected to 3-D${disk.pca?" with PCA":""}.`],["Colored by split or section.",()=>"Hover a point to identify its paper and section. Colors show the train, validation, and test splits."],["Meaning has a shape.",()=>`A question is embedded exactly like a paragraph, so retrieval is a nearest-neighbour search and the closest points are the evidence. BM25 adds exact keyword matches, and the 0.7 / 0.3 blend sets the final order.`+(HL.size?` Your last live run: ${HL.size} paragraphs, with a k = 5 radius and the evidence the answer used.`:"")]];
 function buildHUD(){const ev=disk.ev||[],s=scan&&scan.splits||{};H("#hud",`<div class="row"><button class="chip${CM==="split"?" on":""}" data-cm="split">split</button><button class="chip${CM==="sec"?" on":""}" data-cm="sec">section</button></div>`+(ev.length?`<h3>explained variance</h3>`+ev.map((v,i)=>`<div class="eb" style="grid-template-columns:34px 1fr 44px"><span>PC${i+1}</span><b><i style="--w:${v*100/Math.max(...ev)}"></i></b><span class="r mu">${(v*100).toFixed(1)}%</span></div>`).join(""):"")+`<h3>${CM==="split"?"splits":"top sections"}</h3>`+(CM==="split"?["train","validation","test"].map((k,i)=>`<div class="eb" style="grid-template-columns:12px 1fr 56px"><i style="width:9px;height:9px;border-radius:50%;background:${COL[i]}"></i><span>${k}</span><span class="r mu">${num((s[k]||[0,0])[1])}</span></div>`).join(""):(disk.sections||[]).slice(0,8).map((x,i)=>`<div class="eb" style="grid-template-columns:12px 1fr 48px"><i style="width:9px;height:9px;border-radius:50%;background:${SC[i]}"></i><span>${esc(x[0])}</span><span class="r mu">${num(x[1])}</span></div>`).join("")));
  $$("[data-cm]").forEach(b=>b.onclick=()=>{CM=b.dataset.cm;buildHUD();gdraw()})}
 function gdraw(){if(!disk||!disk.n){$("#ct").textContent="No embeddings found";$("#cs").textContent="Set QASPER_DATA_DIR to the folder holding data/papers_json.";return}const st=Math.min(2,Math.floor(gp*3));if(st===2&&SH.HL&&!SH.seen){SH.seen=1;nbT=ANST=performance.now()}
@@ -443,7 +532,7 @@ function pipeTick(){const p=pS,i=Math.min(5,Math.floor(p*6));$("#fp").style.widt
 const wd=$("#wd");wd.innerHTML=wd.textContent.split(" ").map(w=>`<span>${w}</span>`).join(" ");
 const prog=el=>{const r=el.getBoundingClientRect();return Math.max(0,Math.min(.999,-r.top/(r.height-innerHeight)))};
 function onScroll(){ly=-1}
-const vis={sp:0,pl:0,tk:0,mt:0};[["#space","sp"],["#pipeline","pl"],["#tokz","tk"],["#retrieval","mt"]].forEach(([s,k])=>new IntersectionObserver(e=>vis[k]=e[0].isIntersecting,{rootMargin:"120px"}).observe($(s)));
+const vis={sp:0,pl:0,tk:0,mt:0};[["#space","sp"],["#pipeline","pl"]].forEach(([s,k])=>new IntersectionObserver(e=>vis[k]=e[0].isIntersecting,{rootMargin:"120px"}).observe($(s)));
 let gps=0,pS=0,tS=0,ly=-1;
 function frame(){if(scrollY!==ly){ly=scrollY;$("#pg").style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+"%";const h=prog($("#top")),hero=$("#hero");hero.style.transform=`scale(${1-h*.25}) translateY(${-h*60}px)`;hero.style.opacity=Math.max(0,1-h*1.25);
   const r=wd.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(innerHeight*.55+r.height*.5))),sp=wd.querySelectorAll("span");sp.forEach((s,i)=>s.classList.toggle("l",i/sp.length<p))}
@@ -470,7 +559,7 @@ async function evRun(){if(EB)return;EB=true;$("#ea").disabled=true;for(const r o
 $("#ea").onclick=evRun;$("#ec").onclick=()=>{if(EB)return;Object.values(RES).forEach(r=>{r.done=0;r.err=0});$("#est").textContent="";evRender()};
 const addQ=e=>{const q=$("#eq").value.trim();if(q&&!RES[q]){RES[q]={q,exp:e};$("#eq").value="";evRender()}};$("#e1").onclick=()=>addQ(1);$("#e2").onclick=()=>addQ(0);
 
-H("#kp",[["33.7%","Recall@15","hybrid retrieval"],["0.159","MRR","1,451 test questions"],["47 / 50","answered","3 abstained"],["0.079 vs 0.088","F1, gate vs no gate","0 of 3 unanswerable caught"]].map(a=>`<div class="card c"><div class="big" style="font-size:clamp(30px,4.4vw,52px)">${a[0]}</div><h3 style="margin-top:10px">${a[1]}</h3><p class="sm mu" style="margin:0">${a[2]}</p></div>`).join(""));
+H("#results-kp",[["33.7%","Recall@15","hybrid retrieval"],["0.159","MRR","1,451 test questions"],["47 / 50","answered","3 abstained"],["0.079 vs 0.088","F1, gate vs no gate","0 of 3 unanswerable caught"]].map(a=>`<div class="card c"><div class="big" style="font-size:clamp(30px,4.4vw,52px)">${a[0]}</div><h3 style="margin-top:10px">${a[1]}</h3><p class="sm mu" style="margin:0">${a[2]}</p></div>`).join(""));
 H("#gf",D.paths.map(p=>`<div><div class="pr"><i data-h="${parseFloat(p[4])/.16*100}" style="background:#30d158"></i><i data-h="${parseFloat(p[5])/.16*100}" style="background:#86868b"></i></div><span>${p[0].replace("INCOMPLETE","INCOMP.").replace("NOT SUFFICIENT","NOT SUFF.")}<br>${p[4]} / ${p[5]}</span></div>`).join(""));
 
 const MS=[
@@ -616,7 +705,7 @@ function addRain(id,host){const c=$(id),r={c,g:c.getContext("2d"),cols:[],vis:0,
 function rainLoop(now){RN.forEach(r=>{if(!r.vis||now-r.last<42)return;r.last=now;fit(r.c);const g=r.g,W=r.c.width,Hh=r.c.height,fs=16*dp(),n=Math.ceil(W/fs),pool=TD&&TD.wd.length?TD.wd:POOLW;while(r.cols.length<n)r.cols.push({y:-Math.random()*Hh/fs,v:.5+Math.random()*.9,w:"",i:0});r.cols.length=n;
  g.fillStyle="rgba(0,0,0,.1)";g.fillRect(0,0,W,Hh);g.font=fs+"px ui-monospace,Menlo,monospace";
  r.cols.forEach((o,x)=>{if(!o.w||o.i>=o.w.length){o.w=Math.random()<.4?String(pool[Math.floor(Math.random()*pool.length)]):"";o.i=0}const real=o.w&&o.i<o.w.length,ch=real?o.w[o.i++]:GL[Math.floor(Math.random()*GL.length)];g.fillStyle=real?"#d8fff0":"#30d158";g.fillText(ch,x*fs,o.y*fs);o.y+=o.v;if(o.y*fs>Hh&&Math.random()>.97){o.y=0;o.v=.5+Math.random()*.9}})});requestAnimationFrame(rainLoop)}
-addRain("#mx1","#tokz");addRain("#mx2","#pipeline");addRain("#mx3","#demo");addRain("#mx4","#retrieval");requestAnimationFrame(rainLoop);
+addRain("#mx2","#pipeline");addRain("#mx3","#demo");requestAnimationFrame(rainLoop);
 evRender();watch();onScroll();
 </script><script>
 (function(){const rm=matchMedia("(prefers-reduced-motion:reduce)").matches,CH="01アイウエオカキクケコサシスセソ{}[]<>/=+$#ΣΠλ";
@@ -640,12 +729,6 @@ function f(){const d=devicePixelRatio||1;x.fillStyle="rgba(3,7,10,.17)";x.fillRe
 for(let i=0;i<cols;i++){const px=i*G,py=dr[i]*G,near=Math.max(0,1-Math.hypot(px-mx,py-my)/(130*d));x.fillStyle=near>.04?`rgba(${170+near*85|0},255,${200+near*55|0},${.5+near*.22})`:"rgba(52,211,153,.5)";x.shadowColor="#34d399";x.shadowBlur=near*7*d;x.fillText(CH[Math.random()*CH.length|0],px,py);dr[i]=py>Hh&&Math.random()>.975?0:dr[i]+sp[i]*(1+near*.7)}
 x.shadowBlur=0;if(mx>0)for(let k=0;k<2;k++){const a=Math.random()*6.283,r=Math.random()*90*d;x.fillStyle="rgba(215,255,232,.45)";x.fillText(CH[Math.random()*CH.length|0],mx+Math.cos(a)*r,my+Math.sin(a)*r)}raf=requestAnimationFrame(f)}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!raf)f()}else{cancelAnimationFrame(raf);raf=0}})).observe(cv);
-// cursor glyph trail on every page
-const c2=document.createElement("canvas");c2.id="cur";document.body.append(c2);const y=c2.getContext("2d"),P=[];let cw,ch2,last=0,r2=0;
-const rs2=()=>{const d=devicePixelRatio||1;cw=c2.width=innerWidth*d;ch2=c2.height=innerHeight*d};rs2();addEventListener("resize",rs2);
-addEventListener("pointermove",e=>{const d=devicePixelRatio||1,n=performance.now();if(n-last<48)return;last=n;for(let i=0;i<1;i++)P.push({x:(e.clientX+(Math.random()-.5)*20)*d,y:(e.clientY+(Math.random()-.5)*20)*d,vy:(.2+Math.random()*.6)*d,t:n,l:380+Math.random()*360,c:CH[Math.random()*CH.length|0],s:(9+Math.random()*5)*d});if(!r2)r2=requestAnimationFrame(g)});
-addEventListener("pointerdown",e=>{const d=devicePixelRatio||1,n=performance.now();for(let i=0;i<7;i++){const a=Math.random()*6.283,v=(.6+Math.random()*1.4)*d;P.push({x:e.clientX*d,y:e.clientY*d,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:n,l:600+Math.random()*600,c:CH[Math.random()*CH.length|0],s:(12+Math.random()*10)*d})}if(!r2)r2=requestAnimationFrame(g)});
-function g(n){y.clearRect(0,0,cw,ch2);for(let i=P.length-1;i>=0;i--){const p=P[i],a=1-(n-p.t)/p.l;if(a<=0){P.splice(i,1);continue}p.y+=p.vy;p.x+=p.vx||0;y.globalAlpha=a*.55;y.font=p.s+"px ui-monospace,Menlo,monospace";y.fillStyle=a>.78?"#e8fff2":"#34d399";y.shadowColor="#34d399";y.shadowBlur=5*a;y.fillText(p.c,p.x,p.y)}y.globalAlpha=1;r2=P.length?requestAnimationFrame(g):0;if(!r2)y.clearRect(0,0,cw,ch2)}
 })();
 // methodology bar: moves forward as the preprocessing page scrolls
 (function(){const S=[["Read Parquet","QASPER, one record per paper"],["Split and clean","paragraphs, sections, whitespace"],["Embed","BGE-small, 384-d, normalized"],["Save JSON","one file per paper"],["Retrieve","BGE + BM25, α = 0.7"],["Check","Qwen: SUFFICIENT, INCOMPLETE, NOT SUFFICIENT"],["Retry","k 5 → 10 → 15, query expansion"],["Answer or abstain","grounded generation"]],el=document.getElementById("mts"),bar=document.getElementById("mtt"),sec=document.getElementById("tokz");if(!el||!sec)return;
